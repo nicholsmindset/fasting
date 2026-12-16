@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# Only superseded PR runs share a group. Keep scheduled, push and manual runs independent.
+concurrency:
+  group: android-8-staging-smoke-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
