@@ -114,7 +114,7 @@
 
     <!-- History -->
     <string name="history_streak_title">Konsistensi</string>
-    <string name="history_streak_missed">Semalam tidak berjalan seperti dirancang. Tidak mengapa. Anda boleh guna jeda rentetan minggu ini untuk mengekalkan rentetan anda.</string>
+    <string name="history_streak_missed">Semalam tidak berjalan seperti dirancang. Tidak mengapa. Anda ada dua jeda rentetan setiap minggu, jadi anda boleh guna satu untuk mengekalkan rentetan anda.</string>
     <string name="history_use_freeze">Guna jeda rentetan</string>
     <string name="history_empty">Puasa anda akan dipaparkan di sini.</string>
     <string name="history_insights">Lihat cerapan</string>

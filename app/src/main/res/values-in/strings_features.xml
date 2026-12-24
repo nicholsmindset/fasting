@@ -110,7 +110,7 @@
 
     <!-- History -->
     <string name="history_streak_title">Konsistensi</string>
-    <string name="history_streak_missed">Kemarin tidak berjalan sesuai rencana. Tidak apa-apa. Anda bisa memakai pembeku streak minggu ini untuk menjaga rangkaian Anda.</string>
+    <string name="history_streak_missed">Kemarin tidak berjalan sesuai rencana. Tidak apa-apa. Anda punya dua pembeku streak setiap minggu, jadi Anda bisa memakai satu untuk menjaga rangkaian Anda.</string>
     <string name="history_use_freeze">Pakai pembeku streak</string>
     <string name="history_empty">Puasa Anda akan muncul di sini.</string>
     <string name="history_insights">Lihat wawasan</string>

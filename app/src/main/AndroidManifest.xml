@@ -164,6 +164,20 @@
                 android:resource="@xml/widget_detail_info" />
         </receiver>
 
+        <service
+            android:name=".tile.FastTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_fast"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
         <receiver
             android:name=".alarm.RescheduleReceiver"
             android:exported="false">

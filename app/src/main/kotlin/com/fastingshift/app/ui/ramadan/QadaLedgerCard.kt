@@ -1,6 +1,13 @@
 package com.fastingshift.app.ui.ramadan
 
 import android.app.DatePickerDialog
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.FilterChip
+import androidx.compose.runtime.remember
+import androidx.compose.ui.unit.dp
+import com.fastingshift.domain.ramadan.QadaPlan
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
@@ -91,6 +98,7 @@ fun QadaLedgerCard(vm: QadaLedgerViewModel = hiltViewModel()) {
         val remaining = years.sumOf { it.remaining }
         if (years.isNotEmpty()) Text(pluralStringResource(R.plurals.qada_remaining, remaining, remaining))
         else Text(stringResource(R.string.qada_intro), style = MaterialTheme.typography.bodyMedium)
+        if (remaining > 0) QadaPlanSection(remaining, vm.today())
         TextButton(onClick = { expanded = !expanded }) {
             Text(stringResource(if (expanded) R.string.qada_hide else R.string.qada_manage))
         }
@@ -231,4 +239,36 @@ private fun QadaDayDialog(
 private fun localDateLabel(date: LocalDate): String {
     val locale = LocalConfiguration.current.locales[0]
     return DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).format(date)
+}
+
+/** Picks a weekly pace and shows roughly when the remaining days would be made up. */
+@Composable
+private fun QadaPlanSection(remaining: Int, today: LocalDate) {
+    var pace by rememberSaveable { mutableStateOf(QadaPlan.Pace.TWO_A_WEEK) }
+    val estimate = remember(remaining, pace, today) { QadaPlan.estimate(remaining, pace, today) } ?: return
+    HorizontalDivider()
+    Text(stringResource(R.string.qada_plan_title), style = MaterialTheme.typography.titleSmall)
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        QadaPlan.Pace.entries.forEach { choice ->
+            FilterChip(
+                selected = choice == pace, onClick = { pace = choice },
+                label = { Text(pluralStringResource(R.plurals.qada_plan_pace, choice.perWeek, choice.perWeek)) },
+            )
+        }
+    }
+    val days = when (pace) {
+        QadaPlan.Pace.ONE_A_WEEK -> R.string.qada_plan_days_one
+        QadaPlan.Pace.TWO_A_WEEK -> R.string.qada_plan_days_two
+        QadaPlan.Pace.THREE_A_WEEK -> R.string.qada_plan_days_three
+    }
+    Text(stringResource(days), style = MaterialTheme.typography.bodySmall)
+    Text(stringResource(R.string.qada_plan_finish, localDateLabel(estimate.finish)), style = MaterialTheme.typography.bodyMedium)
+    when (estimate.beforeNextRamadan) {
+        true -> Text(stringResource(R.string.qada_plan_before_ramadan), style = MaterialTheme.typography.bodyMedium)
+        false -> estimate.nextRamadan?.let {
+            Text(stringResource(R.string.qada_plan_after_ramadan, localDateLabel(it)), style = MaterialTheme.typography.bodyMedium)
+        }
+        null -> Unit
+    }
+    Text(stringResource(R.string.qada_plan_note), style = MaterialTheme.typography.bodySmall)
 }

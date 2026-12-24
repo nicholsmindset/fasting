@@ -9,6 +9,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.fastingshift.app.notifications.LiveFastUpdate
 import com.fastingshift.app.notifications.Notifications
 import com.fastingshift.domain.model.Fast
+import com.fastingshift.domain.model.FastKind
 import java.time.Instant
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -64,6 +65,25 @@ class LiveFastUpdateTest {
         assertTrue(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER))
         assertNull(n.extras.getString(Notification.EXTRA_TEMPLATE))
         assertNull(n.deleteIntent)
+    }
+
+    @Test fun ramadanFastCountsDownToIftarInTheChip() {
+        val ramadan = fast.copy(kind = FastKind.RAMADAN)
+        val n = Notifications.ongoingBuilder(app, ramadan, now, tracking = true, promoted = true).build()
+        assertEquals(app.getString(R.string.live_iftar_title), n.extras.getCharSequence(Notification.EXTRA_TITLE))
+        assertTrue(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER))
+        assertTrue(n.extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN))
+        assertEquals(ramadan.targetEndAt.toEpochMilli(), n.`when`)
+        assertNull(NotificationCompat.getShortCriticalText(n))
+        assertTrue(NotificationCompat.isRequestPromotedOngoing(n))
+        assertFalse(LiveFastUpdate.countsDownToIftar(fast, now), "everyday fasts keep counting up")
+        assertFalse(LiveFastUpdate.countsDownToIftar(ramadan, ramadan.targetEndAt), "no countdown past iftar")
+    }
+
+    @Test @Config(sdk = [35]) fun ramadanCountdownAlsoWorksBeforeAndroid16() {
+        val n = Notifications.ongoingBuilder(app, fast.copy(kind = FastKind.RAMADAN), now, tracking = true, promoted = true).build()
+        assertEquals(app.getString(R.string.live_iftar_title), n.extras.getCharSequence(Notification.EXTRA_TITLE))
+        assertTrue(n.extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN))
     }
 
     @Test fun ticksUseOriginalStartAndStopAtTheConfiguredTarget() {

@@ -115,7 +115,7 @@
 
     <!-- History -->
     <string name="history_streak_title">Consistency</string>
-    <string name="history_streak_missed">Yesterday didn\'t go to plan. That\'s fine. You can use this week\'s streak freeze to keep your run.</string>
+    <string name="history_streak_missed">Yesterday didn\'t go to plan. That\'s fine. You have two streak freezes each week, so you can use one to keep your run.</string>
     <string name="history_use_freeze">Use streak freeze</string>
     <string name="history_empty">Your fasts will appear here.</string>
     <string name="history_insights">See insights</string>

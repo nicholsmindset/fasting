@@ -199,6 +199,13 @@ object Notifications {
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setContentIntent(openAppIntent(context, null))
             .addAction(0, context.getString(R.string.action_end_fast), endFastIntent(context))
+        // Ramadan, Sunnah and qada fasts end at maghrib: count down to iftar instead of up.
+        if (LiveFastUpdate.countsDownToIftar(fast, now)) {
+            builder.setContentTitle(context.getString(R.string.live_iftar_title))
+                .setContentText(context.getString(R.string.live_iftar_at, formatTime(fast.targetEndAt)))
+                .setWhen(fast.targetEndAt.toEpochMilli())
+                .setChronometerCountDown(true)
+        }
         if (Build.VERSION.SDK_INT >= 36) {
             builder.setDeleteIntent(LiveFastUpdate.dismissIntent(context, fast.id))
             if (tracking) LiveFastUpdate.decorate(context, builder, fast, now, promoted)

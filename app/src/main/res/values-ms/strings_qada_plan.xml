@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qada_plan_title">Rancangan ganti puasa</string>
+    <plurals name="qada_plan_pace">
+        <item quantity="other">%1$d hari seminggu</item>
+    </plurals>
+    <string name="qada_plan_days_one">Setiap Isnin</string>
+    <string name="qada_plan_days_two">Setiap Isnin dan Khamis</string>
+    <string name="qada_plan_days_three">Setiap Isnin, Khamis dan Sabtu</string>
+    <string name="qada_plan_finish">Pada kadar ini anda akan selesai sekitar %1$s.</string>
+    <string name="qada_plan_before_ramadan">Itu sebelum Ramadan akan datang.</string>
+    <string name="qada_plan_after_ramadan">Itu melepasi permulaan Ramadan akan datang pada kira-kira %1$s. Kadar lebih cepat akan selesai lebih awal.</string>
+    <string name="qada_plan_note">Anggaran berdasarkan kalendar Hijrah kiraan. Ramadan, hari raya dan hari tasyrik dilangkau. Tiada apa-apa dijadualkan.</string>
+</resources>

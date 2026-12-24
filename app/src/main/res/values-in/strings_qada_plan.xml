@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qada_plan_title">Rencana qada</string>
+    <plurals name="qada_plan_pace">
+        <item quantity="other">%1$d hari seminggu</item>
+    </plurals>
+    <string name="qada_plan_days_one">Setiap Senin</string>
+    <string name="qada_plan_days_two">Setiap Senin dan Kamis</string>
+    <string name="qada_plan_days_three">Setiap Senin, Kamis, dan Sabtu</string>
+    <string name="qada_plan_finish">Dengan kecepatan ini Anda akan selesai sekitar %1$s.</string>
+    <string name="qada_plan_before_ramadan">Itu sebelum Ramadan berikutnya.</string>
+    <string name="qada_plan_after_ramadan">Itu melewati awal Ramadan berikutnya pada sekitar %1$s. Kecepatan yang lebih tinggi akan selesai lebih cepat.</string>
+    <string name="qada_plan_note">Perkiraan menurut kalender Hijriah hasil perhitungan. Ramadan, hari raya, dan hari tasyrik dilewati. Tidak ada yang dijadwalkan.</string>
+</resources>
