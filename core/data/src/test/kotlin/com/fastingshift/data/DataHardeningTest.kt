@@ -187,6 +187,8 @@ class DataHardeningTest {
         val today = LocalDate.of(2026, 11, 20)
         assertFalse(repo.addFrozenDay(today.minusDays(30), today))
         assertTrue(repo.addFrozenDay(today.minusDays(1), today))
-        assertFalse(repo.addFrozenDay(today.minusDays(2), today))
+        assertFalse(repo.addFrozenDay(today.minusDays(1), today), "the same day can't be frozen twice")
+        assertTrue(repo.addFrozenDay(today.minusDays(2), today), "a second freeze in the week")
+        assertFalse(repo.addFrozenDay(today.minusDays(3), today))
     }
 }

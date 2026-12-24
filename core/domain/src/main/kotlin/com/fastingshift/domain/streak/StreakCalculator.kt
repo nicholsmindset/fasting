@@ -17,12 +17,13 @@ data class StreakResult(val current: Int, val longest: Int)
  *
  * - Days that are not planned fasting days (e.g. non-fast days in 5:2) neither add to nor
  *   break a streak.
- * - A frozen day bridges a gap without adding to the count. One freeze in any 7 days, and
- *   only for a recently missed day, so old gaps can't be backfilled.
+ * - A frozen day bridges a gap without adding to the count. Up to two freezes in any 7 days
+ *   (two keep more people going than one; a third adds nothing), and only for a recently
+ *   missed day, so old gaps can't be backfilled.
  * - Today not being done yet, or a fast still in progress, never breaks the current streak.
  */
 object StreakCalculator {
-    const val FREEZES_PER_WEEK = 1
+    const val FREEZES_PER_WEEK = 2
 
     fun calculate(
         fasts: List<Fast>,
@@ -78,7 +79,8 @@ object StreakCalculator {
 
     /**
      * Whether a freeze can be applied to [day]: it must be one of the last [FREEZE_WINDOW_DAYS]
-     * days (not today), not already frozen, and no other freeze used in the last 7 days.
+     * days (not today), not already frozen, and fewer than [FREEZES_PER_WEEK] freezes used in the
+     * last 7 days.
      */
     fun canFreeze(day: LocalDate, frozenDays: Set<LocalDate>, today: LocalDate): Boolean {
         if (day in frozenDays) return false

@@ -107,12 +107,13 @@ class StreakCalculatorTest {
         assertEquals(1, StreakCalculator.calculate(listOf(edited), zone, today).current)
     }
 
-    @Test fun `freezes only cover a recent missed day, one in any 7 days`() {
+    @Test fun `freezes only cover a recent missed day, two in any 7 days`() {
         assertTrue(StreakCalculator.canFreeze(today.minusDays(1), emptySet(), today))
         assertTrue(StreakCalculator.canFreeze(today.minusDays(2), emptySet(), today))
         assertFalse(StreakCalculator.canFreeze(today, emptySet(), today))
         assertFalse(StreakCalculator.canFreeze(today.minusDays(20), emptySet(), today), "old gaps can't be backfilled")
-        assertFalse(StreakCalculator.canFreeze(today.minusDays(1), setOf(today.minusDays(5)), today))
+        assertTrue(StreakCalculator.canFreeze(today.minusDays(1), setOf(today.minusDays(5)), today), "a second freeze this week")
+        assertFalse(StreakCalculator.canFreeze(today.minusDays(1), setOf(today.minusDays(5), today.minusDays(3)), today), "no third")
         assertTrue(StreakCalculator.canFreeze(today.minusDays(1), setOf(today.minusDays(8)), today))
         assertFalse(StreakCalculator.canFreeze(today.minusDays(1), setOf(today.minusDays(1)), today))
     }

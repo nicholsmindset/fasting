@@ -8,6 +8,8 @@ The [beta worklist](docs/beta-worklist.md) covers the candidate, five usability 
 
 Timer puts the selected window and Start together. During a fast, use **Change view** to pick elapsed time, time remaining, or the finish time. In History, the large total shows hours and the ring counts completed planned days. [Layout review and design references](docs/layout-review.md).
 
+**Ramadan-ready additions.** During a Ramadan, Sunnah or qada fast, the ongoing notification and Android 16 Live Update count down to iftar instead of up. A **Fast** Quick Settings tile starts the default plan or ends the running fast, and opens the app whenever the checklist or screening is needed. The qada ledger suggests a one, two or three-day-a-week make-up plan with an estimated finish date, skipping Ramadan, Eid and the days of tashreeq. History offers two streak freezes each week instead of one.
+
 Open **Settings → Appearance** to choose **System default**, **Light**, or **Dark**. The choice is saved on the phone. The app icon and welcome screen use the Nichols Mindset N.
 
 Tap a date in History to see how much of each fast fell on that day. Open a record to correct it, or use **Add a past fast** to enter a missing fast ending on the selected date.

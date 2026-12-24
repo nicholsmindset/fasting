@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qada_plan_title">Make-up plan</string>
+    <plurals name="qada_plan_pace">
+        <item quantity="one">%1$d day a week</item>
+        <item quantity="other">%1$d days a week</item>
+    </plurals>
+    <string name="qada_plan_days_one">Mondays</string>
+    <string name="qada_plan_days_two">Mondays and Thursdays</string>
+    <string name="qada_plan_days_three">Mondays, Thursdays and Saturdays</string>
+    <string name="qada_plan_finish">At this pace you would finish around %1$s.</string>
+    <string name="qada_plan_before_ramadan">That is before next Ramadan.</string>
+    <string name="qada_plan_after_ramadan">That runs past the start of next Ramadan on about %1$s. A faster pace would finish sooner.</string>
+    <string name="qada_plan_note">An estimate from the calculated Hijri calendar. Ramadan, Eid and the days of tashreeq are skipped. Nothing is scheduled.</string>
+</resources>

@@ -4,4 +4,6 @@
     <string name="live_fast_title">%1$s · %2$dj %3$02dm</string>
     <string name="live_fast_ends">Berakhir pada %1$s</string>
     <string name="live_fast_chip">%1$d:%2$02d</string>
+    <string name="live_iftar_title">Berpuasa hingga berbuka</string>
+    <string name="live_iftar_at">Berbuka pada %1$s</string>
 </resources>

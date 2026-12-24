@@ -15,6 +15,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.fastingshift.app.alarm.AlarmReceiver
 import com.fastingshift.app.di.AppEntryPoint
+import com.fastingshift.app.tile.FastTileService
 import com.fastingshift.data.db.DatabaseKeyProvider
 import com.fastingshift.data.db.FastingDatabase
 import dagger.hilt.android.EntryPointAccessors
@@ -42,6 +43,7 @@ object WidgetUpdater {
     suspend fun updateAll(context: Context) {
         RingWidget().updateAll(context)
         DetailWidget().updateAll(context)
+        FastTileService.requestRefresh(context)
         scheduleTick(context)
     }
 

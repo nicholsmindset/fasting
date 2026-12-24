@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tile_label">Puasa</string>
+    <string name="tile_elapsed">%1$dj %2$02dm</string>
+    <string name="tile_start">Mula %1$s</string>
+    <string name="tile_open_app">Buka aplikasi</string>
+    <string name="tile_description">Puasa, %1$s</string>
+</resources>

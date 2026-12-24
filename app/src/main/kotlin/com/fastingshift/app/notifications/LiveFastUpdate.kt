@@ -19,6 +19,7 @@ import com.fastingshift.app.alarm.AlarmReceiver
 import com.fastingshift.app.ui.theme.Emerald
 import com.fastingshift.app.ui.theme.LightEmerald
 import com.fastingshift.domain.model.Fast
+import com.fastingshift.domain.model.FastKind
 import com.fastingshift.domain.model.ProtocolType
 import com.fastingshift.domain.protocol.Presets
 import com.fastingshift.domain.timeline.FastProgressScale
@@ -70,12 +71,24 @@ internal object LiveFastUpdate {
             context.getString(R.string.live_fast_protocol, preset.name)
         } else context.getString(R.string.notif_ongoing_title)
         val end = DateFormat.getTimeFormat(context).format(Date.from(fast.targetEndAt))
+        if (countsDownToIftar(fast, now)) {
+            // No short text: the status chip shows the system countdown chronometer to iftar.
+            builder.setContentTitle(context.getString(R.string.live_iftar_title))
+                .setContentText(context.getString(R.string.live_iftar_at, end))
+                .setRequestPromotedOngoing(requestPromotion)
+                .setStyle(style)
+            return
+        }
         builder.setContentTitle(context.getString(R.string.live_fast_title, label, elapsed.toHours(), elapsed.toMinutes() % 60))
             .setContentText(context.getString(R.string.live_fast_ends, end))
             .setRequestPromotedOngoing(requestPromotion)
             .setShortCriticalText(context.getString(R.string.live_fast_chip, elapsed.toHours(), elapsed.toMinutes() % 60))
             .setStyle(style)
     }
+
+    /** Faith fasts (Ramadan, Sunnah, qada) end at a set maghrib time, so they count down to iftar. */
+    fun countsDownToIftar(fast: Fast, now: Instant): Boolean =
+        fast.kind != FastKind.REGULAR && now >= fast.startAt && now < fast.targetEndAt
 
     private val stageColors by lazy {
         val dark = Emerald.toArgb()
